@@ -17,4 +17,28 @@ I used this partition layout:
 ![](https://github.com/COOKIE-1816/CookieOS22/blob/main/Screenshot_20220310_161553.png)
 
 # Install CookieOS
-Simply **apply image** to **system** partition. In my case that's `/dev/sdb1`. If you are not able to apply image, apply it manually. Formatting partition to **UDF**, mounting image and copying every file and directory to **system** partition also works
+Simply **apply image** to **system** partition. In my case that's `/dev/sdb1`. If you are not able to apply image, apply it manually. Formatting partition to **UDF**, mounting image and copying every file and directory to **system** partition also works.
+
+## Make data partition work
+First, you need to **mount** data partition
+```shell
+sudo mount /dev/sdb2 /mnt/data
+```
+
+To make partition work, you need to extract data partition contents archive you have to download using link on top of this article. Create a new directory and extract these files to it. Then copy files there, to **data partition**
+```bash
+cp /home/cookie/myDirectory/*/*/* /mnt/data
+```
+
+This also includes setting up **filesystem information**. You need to store name of **filesystem format** you **used on data** partition in the `/mnt/data/cosdata/.fs` file.
+
+```bash
+echo fat32 > /mnt/data/cosdata/.fs
+```
+
+## Changing interface language
+You can **change** interface **language** modyfing `/mnt/data/cosdata/baseconf/language.coslc`file. First, let's open up that file so we can edit.
+```bash
+nano /mnt/data/cosdata/baseconf/language.coslc
+```
+Language can be changed by **uncommenting wanted language**. But always remember, you can use only one language. I recommend to not modify because there is English US by default and that is best choice.
