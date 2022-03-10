@@ -11,4 +11,6 @@ You need to create **1.2 GB** system partition with **no filesystem**. If you ar
 
 Now let's create **data partition**. It must be **at least 200MG** but i recommend entire remaining free space if you want to [install packages]() etc. You can use **any filesystem supported by Windows**. If you want to access files using linux, use **FAT32**, else you can use **NTFS**.
 
+![](https://github.com/COOKIE-1816/CookieOS22/blob/main/Screenshot_20220310_161553.png)
+
 # Install CookieOS
