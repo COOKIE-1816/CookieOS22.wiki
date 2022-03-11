@@ -22,6 +22,7 @@ Simply **apply image** to **system** partition. In my case that's `/dev/sdb1`. I
 ## Make data partition work
 First, you need to **mount** data partition
 ```shell
+sudo mkdir /mnt/data
 sudo mount /dev/sdb2 /mnt/data
 ```
 
@@ -42,3 +43,21 @@ You can **change** interface **language** modyfing `/mnt/data/cosdata/baseconf/l
 nano /mnt/data/cosdata/baseconf/language.coslc
 ```
 Language can be changed by **uncommenting wanted language**. But always remember, you can use only one language. I recommend to not modify because there is English US by default and that is best choice.
+
+## Configuring packer
+It is always a good way to [configure]() your [packer]() because packer allows you to [install]() and [manage]() [packages]() (software, drivers etc.).  
+
+First, let's **set up** packer **root**.
+```bash
+echo '%systemdrive%\' > /mnt/data/cosdata/baseconf/root.txt
+```
+
+# Rolling back temporary changes
+Remember we created mount point on `mnt/data`? Extracted data root? You may want to remove these changes.  
+If yes, create a bash script
+```bash
+nano ./myScript.sh
+```
+```bash
+umount
+```
