@@ -61,3 +61,6 @@ nano ./myScript.sh
 ```bash
 umount
 ```
+
+# Reboot
+Reboot your computer and boot from USB. Last setup processes will be executed. Your computer will automatically restart few times. 
