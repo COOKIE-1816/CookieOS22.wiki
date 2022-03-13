@@ -59,8 +59,11 @@ If yes, create a bash script
 nano ./myScript.sh
 ```
 ```bash
-umount
+umount /mnt/data
 ```
 
 # Reboot
-Reboot your computer and boot from USB. Last setup processes will be executed. Your computer will automatically restart few times. 
+Reboot your computer and boot from USB. Last setup processes will be executed. Your computer will automatically restart few times.
+```shell
+reboot now
+```
