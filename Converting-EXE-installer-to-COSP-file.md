@@ -13,3 +13,39 @@ You will also need to create some file. I mean metadata stored in `index.meta` f
 echo > index.meta
 echo > install.cmd
 ```
+
+# Install script
+```batch
+notepad install.cmd
+```
+All you have to do here is to edit `install.cmd` to call programSetup.exe
+```batch
+REM install.cmd
+programSetup.exe
+```
+
+# Metadata
+```batch
+notepad index.meta
+```
+Example:
+```json
+{
+	"name":"myPackage",
+	"installer":"programSetup.exe",
+	"dirs":[
+		"%systemdrive%\\Program Files (x86)\\myProgram"
+	]
+}
+```
+If you do not understand, that's okay. I will explain... This file is in JSON format. Key `name` defines package name, `installer` defines installation script to be executed and `dirs` defines program directories to be saved. Do not forget: `\` is escape key. So you have to use `\\` as `\`.
+
+# Compile to create COSP file
+These files could be compiled by packer by running simple command.
+```batch
+REM change dir to source folder
+cd "x:\Users\Administrator\Desktop\myPackage"
+
+REM now compile
+pkg-make
+```
