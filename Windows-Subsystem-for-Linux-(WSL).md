@@ -9,3 +9,6 @@ Package `wsl` is located in `base` repo. However if you have this error
 Pkg: Error: Package not found in any repo: 404
 ```
 you have to [add]() `base` repo
+```batch
+repo-add base
+```
