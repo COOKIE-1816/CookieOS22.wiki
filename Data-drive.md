@@ -10,3 +10,8 @@ sudo mkdir /mnt/mydatadrive
 sudo mount /dev/sdb1 /mnt/mydatadrive
 ```
 * Now, format partition to FAT32 or NTFS. If you use FAT32, it will be readable by every operating system. If NTFS, only by Windows.
+* Download [archived data root](https://github.com/COOKIE-1816/CookieOS22/wiki/Archived-Data-Root) compatible with your version and extract it into DATA drive.
+* It is recommend to roll back changes in linux system you used to set up DATA drive.
+```
+sudo umount /mnt/datadrive
+```
